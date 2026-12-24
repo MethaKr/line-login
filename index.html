@@ -44,8 +44,8 @@
       });
       const result = await res.json();
       if (!result.ok) throw new Error(result.error);
-      message('เข้าสู่ระบบสำเร็จ');
-      btn.textContent = 'สำเร็จ';
+      sessionStorage.setItem('LINE_AUTH_SESSION_V1', result.data.sessionToken);
+      location.replace('app.html');
     } catch (e) {
       message('ผิดพลาด: ' + e.message);
       btn.disabled = false;
