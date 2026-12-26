@@ -58,7 +58,11 @@
       btn.textContent = 'เข้าสู่ระบบด้วย LINE';
       btn.disabled = false;
       btn.addEventListener('click', login);
-      message('พร้อมยืนยันตัวตน');
+      if (location.search.includes('logout=1')) {
+        message('ออกจากระบบแล้ว');
+      } else {
+        await login();
+      }
     } catch (e) {
       message('เริ่มต้นระบบไม่สำเร็จ: ' + e.message);
     }
