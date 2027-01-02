@@ -110,7 +110,10 @@
   $('logoutBtn').addEventListener('click', async () => {
     try { await call('authLogout', token); } catch (e) {}
     sessionStorage.removeItem(SESSION_KEY);
-    goLogin();
+  
+    const returnUrl = localStorage.getItem('LINE_RETURN_URL');
+    localStorage.removeItem('LINE_RETURN_URL');
+    location.replace(returnUrl || 'index.html?logout=1');
   });
   load();
 </script>
